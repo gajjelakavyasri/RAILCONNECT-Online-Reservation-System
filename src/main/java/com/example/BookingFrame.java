@@ -82,7 +82,15 @@ public class BookingFrame extends JFrame {
 
         passengerField = new JTextField();
         trainNumberField = new JTextField();
+        trainNumberField.addFocusListener(new java.awt.event.FocusAdapter() {
+    @Override
+    public void focusLost(java.awt.event.FocusEvent e) {
+        autoFillTrainName();
+    }
+});
         trainNameField = new JTextField();
+        trainNameField.setEditable(false);
+        trainNameField.setText("");
         dateField = new JTextField();
         sourceField = new JTextField();
         destinationField = new JTextField();
@@ -160,6 +168,32 @@ public class BookingFrame extends JFrame {
 
         add(mainPanel);
     }
+    private void autoFillTrainName() {
+
+    String trainNumber = trainNumberField.getText().trim();
+
+    switch (trainNumber) {
+        case "12727":
+            trainNameField.setText("Godavari Express");
+            break;
+
+        case "12723":
+            trainNameField.setText("Telangana Express");
+            break;
+
+        case "12759":
+            trainNameField.setText("Charminar Express");
+            break;
+
+        case "17015":
+            trainNameField.setText("Visakha Express");
+            break;
+
+        default:
+            trainNameField.setText("Train not found");
+            break;
+    }
+}
 
     private JPanel createFieldPanel(String labelText, JComponent field) {
 
@@ -237,6 +271,11 @@ public class BookingFrame extends JFrame {
                 "Train number must contain digits only!");
             return;
         }
+        if (trainName.equals("Train not found")) {
+    JOptionPane.showMessageDialog(this,
+        "Please enter a valid train number!");
+    return;
+}
 
         if (!journeyDate.matches("\\d{4}-\\d{2}-\\d{2}")) {
             JOptionPane.showMessageDialog(this,
