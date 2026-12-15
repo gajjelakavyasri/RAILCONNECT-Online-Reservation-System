@@ -1,0 +1,11 @@
+# Compiled Java files
+*.class
+
+# Maven build folder
+target/
+
+# Local SQLite database
+reservation.db
+
+# VS Code settings
+.vscode/
